@@ -1,0 +1,111 @@
+/* PUTRA PULO PERKASA – Theme: black/white/yellow */
+:root{
+  --bg:#0b0b0b; --bg-2:#141414; --text:#f7f7f7; --muted:#c9c9c9;
+  --brand:#ffd400; --brand-2:#ffea70; --accent:#ffffff;
+  --max:1200px; --radius:14px; --shadow:0 10px 30px rgba(0,0,0,.25);
+  --gap:28px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family: "Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:linear-gradient(180deg,var(--bg),#000); color:var(--text);
+}
+a{color:inherit; text-decoration:none}
+img{max-width:100%; display:block}
+
+.container{max-width:var(--max); margin:auto; padding:0 20px}
+.btn{display:inline-block; padding:14px 22px; border-radius:999px; font-weight:700}
+.btn-primary{background:var(--brand); color:#111}
+.btn-ghost{border:2px solid var(--brand); color:var(--brand)}
+.badge{background:var(--brand); color:#111; padding:6px 12px; border-radius:999px; font-weight:700; font-size:.8rem}
+
+header.site{
+  position:sticky; top:0; z-index:50; background:#000000e6; backdrop-filter:saturate(140%) blur(6px);
+  border-bottom:1px solid #1f1f1f;
+}
+.nav{display:flex; align-items:center; justify-content:space-between; gap:20px; padding:12px 0}
+.logo{display:flex; align-items:center; gap:10px}
+.logo img{width:44px; height:auto}
+.nav ul{display:flex; list-style:none; gap:24px; margin:0; padding:0}
+.nav a{padding:8px 0; font-weight:600}
+.nav a.active, .nav a:hover{color:var(--brand)}
+.nav .menu-btn{display:none}
+
+.hero{
+  position:relative; overflow:hidden; padding:84px 0 70px;
+  background: radial-gradient(1200px 600px at 85% -10%, rgba(255,212,0,.15), transparent 70%);
+}
+.hero .grid{display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center}
+.hero h1{font-size: clamp(28px, 4vw, 56px); line-height:1.05; margin:14px 0 8px}
+.hero p{color:var(--muted); font-size:1.1rem}
+.hero-card{
+  border:1px solid #262626; background:var(--bg-2); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)
+}
+
+.section{padding:70px 0}
+.section h2{font-size: clamp(24px,3vw,40px); margin:0 0 10px}
+.section p.lead{color:var(--muted)}
+
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--gap)}
+.grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--gap)}
+.card{
+  background:var(--bg-2); border:1px solid #232323; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)
+}
+.card .pad{padding:18px}
+.card h3{margin:8px 0 6px}
+.card p{color:var(--muted); font-size:.98rem}
+
+.strip{display:flex; gap:var(--gap); overflow:auto; scroll-snap-type:x mandatory; padding-bottom:6px}
+.strip>*{min-width:320px; scroll-snap-align:start}
+
+.cta{
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#111; padding:36px; border-radius:var(--radius); display:flex; align-items:center; justify-content:space-between; gap:24px
+}
+.cta .actions{display:flex; gap:12px; flex-wrap:wrap}
+
+footer{
+  background:#000; border-top:1px solid #1f1f1f; padding:50px 0 20px; color:var(--muted)
+}
+.footer-grid{display:grid; grid-template-columns:2fr 1fr 1fr 1.2fr; gap:30px}
+.footer-grid h4{color:var(--text); margin:0 0 10px}
+.sub{border-top:1px solid #1f1f1f; margin-top:20px; padding-top:14px; font-size:.9rem; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap}
+
+.banner{
+  background:#0f0f0f; border-bottom:1px solid #1f1f1f; padding:14px 0; text-align:center;
+}
+.banner a{color:#111; background:var(--brand); padding:6px 12px; border-radius:999px; font-weight:700; margin-left:10px}
+
+.konten img{border-radius:12px; border:1px solid #232323}
+
+.form{
+  background:var(--bg-2); border:1px solid #232323; border-radius:var(--radius); padding:20px;
+}
+.form input, .form textarea, .form select{
+  width:100%; padding:14px 12px; border-radius:10px; border:1px solid #2b2b2b; background:#0f0f0f; color:var(--text); outline:none
+}
+.form label{font-weight:600}
+.form .row{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.form .actions{display:flex; gap:12px; margin-top:10px}
+
+.table{width:100%; border-collapse:collapse; overflow:hidden; border-radius:12px}
+.table th, .table td{border-bottom:1px solid #222; padding:14px 12px; text-align:left}
+.table th{background:#0f0f0f}
+
+.alert{background:#122; border:1px solid #244; color:#cfe; padding:10px 12px; border-radius:10px; font-size:.95rem}
+
+/* responsive */
+@media (max-width: 980px){
+  .grid-3{grid-template-columns:1fr 1fr}
+  .grid-4{grid-template-columns:1fr 1fr}
+  .hero .grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width: 640px){
+  .grid-3,.grid-4{grid-template-columns:1fr}
+  .nav ul{display:none; position:absolute; top:64px; left:0; right:0; background:#0a0a0a; border-top:1px solid #1f1f1f; padding:14px 20px}
+  .nav ul.open{display:flex; flex-direction:column}
+  .nav .menu-btn{display:inline-flex; border:1px solid #1f1f1f; padding:8px 12px; border-radius:10px}
+}
